@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>İyi ki Doğdun ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Nunito',sans-serif;
+}
+
+body{
+
+overflow:hidden;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(135deg,#ffd7eb,#ffe8f5,#fff7fc);
+
+position:relative;
+
+}
+
+/* yıldızlar */
+
+.star{
+
+position:absolute;
+
+width:3px;
+
+height:3px;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+from{
+
+opacity:.2;
+transform:scale(.5);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1.8);
+
+}
+
+}
+
+/* kayan yıldız */
+
+.shooting{
+
+position:absolute;
+
+width:120px;
+
+height:2px;
+
+background:linear-gradient(to right,white,transparent);
+
+transform:rotate(-35deg);
+
+animation:shoot 7s linear infinite;
+
+opacity:.8;
+
+}
+
+@keyframes shoot{
+
+0%{
+
+top:-50px;
+left:-150px;
+
+}
+
+100%{
+
+top:120%;
+left:120%;
+
+}
+
+}
+
+/* uçan kalpler */
+
+.heart-bg{
+
+position:absolute;
+
+font-size:25px;
+
+animation:fly 8s linear infinite;
+
+opacity:.5;
+
+}
+
+@keyframes fly{
+
+0%{
+
+transform:translateY(120vh);
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+
+}
+
+}
+
+/* ana kart */
+
+.card{
+
+width:92%;
+
+max-width:390px;
+
+background:rgba(255,255,255,.45);
+
+backdrop-filter:blur(18px);
+
+border-radius:30px;
+
+padding:25px;
+
+text-align:center;
+
+box-shadow:0 15px 40px rgba(0,0,0,.18);
+
+z-index:10;
+
+position:relative;
+
+}
+
+.bigHeart{
+
+font-size:55px;
+
+animation:beat .8s infinite;
+
+}
+
+@keyframes beat{
+
+50%{
+
+transform:scale(1.25);
+
+}
+
+}
+
+h1{
+
+margin-top:10px;
+
+color:#ff4f90;
+
+font-size:30px;
+
+}
+
+#text{
+
+margin-top:20px;
+
+font-size:20px;
+
+line-height:1.7;
+
+font-weight:bold;
+
+color:#555;
+
+min-height:180px;
+
+}
+
+.cats{
+
+font-size:34px;
+
+margin-top:20px;
+
+}
+
+button{
+
+margin-top:20px;
+
+padding:15px 30px;
+
+font-size:19px;
+
+background:#ff5b9b;
+
+border:none;
+
+border-radius:50px;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+font-weight:bold;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#ff3f87;
+
+}
+
+#letter{
+
+display:none;
+
+margin-top:20px;
+
+background:white;
+
+padding:20px;
+
+border-radius:20px;
+
+line-height:1.8;
+
+font-size:18px;
+
+color:#555;
+
+box-shadow:0 5px 15px rgba(0,0,0,.12);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Parlayan yıldızlar -->
+<div class="star" style="top:8%;left:12%"></div>
+<div class="star" style="top:20%;left:70%"></div>
+<div class="star" style="top:12%;left:45%"></div>
+<div class="star" style="top:75%;left:82%"></div>
+<div class="star" style="top:60%;left:20%"></div>
+<div class="star" style="top:35%;left:90%"></div>
+<div class="star" style="top:88%;left:40%"></div>
+<div class="star" style="top:55%;left:60%"></div>
+
+<!-- Kayan yıldız -->
+<div class="shooting"></div>
+
+<!-- Uçan kalpler -->
+<div class="heart-bg" style="left:8%;animation-delay:0s;">💖</div>
+<div class="heart-bg" style="left:24%;animation-delay:2s;">💕</div>
+<div class="heart-bg" style="left:40%;animation-delay:5s;">💗</div>
+<div class="heart-bg" style="left:60%;animation-delay:1s;">💘</div>
+<div class="heart-bg" style="left:82%;animation-delay:4s;">❤️</div>
+
+<div class="card">
+
+<div class="bigHeart">💖</div>
+
+<h1>İyi ki Doğdun Aşkım 🎂</h1>
+
+<p id="text"></p>
+
+<div class="cats" id="cats">
+🐱 💕 🐱
+</div>
+
+<button onclick="showLetter()">
+🎁 Bana Tıkla
+</button>
+
+<div id="letter">
+
+<h2>💌 Sürpriz Mektup</h2>
+
+<br>
+
+<p id="letterText">
+
+Hihihihi 🤭
+
+<br><br>
+
+Sürpriz bir mektup daha...
+
+<br><br>
+
+Hayatım...
+
+<br>
+
+Her şeyim...
+
+<br><br>
+
+İyi ki varsın.
+
+<br>
+
+İyi ki benimlesin.
+
+<br><br>
+
+Birlikte yaşlanalım.
+
+<br><br>
+
+156. doğum gününü de birlikte kutlayalım. 🎂❤️
+
+<br><br>
+
+Seninle bir ömür...
+
+❤️
+
+</p>
+
+<div style="font-size:40px;margin-top:15px;">
+
+🐱❤️🐱
+
+</div>
+
+</div>
+
+<script>
+
+const message=`Aşkımmmm 🥹❤️
+
+İyi ki doğdun bebeğimm...
+
+Seni çok seviyom biliyor muydun?
+
+E! 🤭💕
+
+Kocaman öperim...
+
+Muuuuuahhh 😘😘😘
+
+Oh doyamam sana resmen...
+
+İyi ki benim sevgilimsin. ❤️`;
+
+let i=0;
+
+function type(){
+
+if(i<message.length){
+
+document.getElementById("text").innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(type,45);
+
+}
+
+}
+
+type();
+
+confetti({
+
+particleCount:220,
+
+spread:180,
+
+origin:{y:0.6}
+
+});
+
+setInterval(()=>{
+
+confetti({
+
+particleCount:80,
+
+spread:100,
+
+origin:{
+
+x:Math.random(),
+
+y:Math.random()*0.5
+
+}
+
+});
+
+},4500);
+
+/* Kediler */
+
+const cats=document.getElementById("cats");
+
+let dir=1;
+
+let pos=0;
+
+setInterval(()=>{
+
+pos+=dir;
+
+cats.style.transform="translateX("+pos+"px)";
+
+if(pos>25||pos<-25){
+
+dir*=-1;
+
+}
+
+},60);
+
+/* Büyük kalp */
+
+const heart=document.querySelector(".bigHeart");
+
+heart.addEventListener("click",()=>{
+
+confetti({
+
+particleCount:120,
+
+spread:120
+
+});
+
+});
+
+/* Mektup */
+
+function showLetter(){
+
+document.getElementById("text").style.display="none";
+
+document.querySelector("button").style.display="none";
+
+document.getElementById("cats").style.display="none";
+
+document.querySelector("h1").innerHTML="💌 Sana Bir Mektubum Var";
+
+document.querySelector(".bigHeart").innerHTML="💌";
+
+document.getElementById("letter").style.display="block";
+
+confetti({
+
+particleCount:300,
+
+spread:220,
+
+origin:{y:.6}
+
+});
+
+}
+
+/* Sakura yaprakları */
+
+const sakuras=["🌸","🌸","🌸","🌺"];
+
+function createSakura(){
+
+const s=document.createElement("div");
+
+s.innerHTML=sakuras[Math.floor(Math.random()*sakuras.length)];
+
+s.style.position="fixed";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top="-40px";
+
+s.style.fontSize=(18+Math.random()*12)+"px";
+
+s.style.pointerEvents="none";
+
+s.style.zIndex="1";
+
+document.body.appendChild(s);
+
+let y=-40;
+let x=parseFloat(s.style.left);
+
+const fall=setInterval(()=>{
+
+y+=2;
+
+x+=Math.sin(y/40);
+
+s.style.top=y+"px";
+
+s.style.left=x+"px";
+
+s.style.transform="rotate("+y*2+"deg)";
+
+if(y>window.innerHeight+50){
+
+clearInterval(fall);
+
+s.remove();
+
+}
+
+},25);
+
+}
+
+setInterval(createSakura,900);
+
+/* Fareyi hareket ettirince kalpler */
+
+const tinyHearts=["💖","💕","💗","💘","❤️"];
+
+document.addEventListener("mousemove",(e)=>{
+
+const h=document.createElement("div");
+
+h.innerHTML=tinyHearts[Math.floor(Math.random()*tinyHearts.length)];
+
+h.style.position="fixed";
+
+h.style.left=e.clientX+"px";
+
+h.style.top=e.clientY+"px";
+
+h.style.pointerEvents="none";
+
+h.style.fontSize="18px";
+
+h.style.transition="1s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.style.opacity="0";
+
+h.style.transform="translateY(-30px) scale(1.8)";
+
+},20);
+
+setTimeout(()=>{
+
+h.remove();
+
+},1000);
+
+});
+
+/* Konuşan kediler */
+
+const bubble=document.createElement("div");
+
+bubble.innerHTML="💬 Miyav! Seni çook seviyor ❤️";
+
+bubble.style.position="fixed";
+
+bubble.style.bottom="20px";
+
+bubble.style.left="50%";
+
+bubble.style.transform="translateX(-50%)";
+
+bubble.style.background="white";
+
+bubble.style.padding="10px 18px";
+
+bubble.style.borderRadius="20px";
+
+bubble.style.boxShadow="0 5px 15px rgba(0,0,0,.15)";
+
+bubble.style.fontWeight="bold";
+
+bubble.style.zIndex="999";
+
+bubble.style.display="none";
+
+document.body.appendChild(bubble);
+
+setInterval(()=>{
+
+bubble.style.display="block";
+
+setTimeout(()=>{
+
+bubble.style.display="none";
+
+},2500);
+
+},7000);
+
+/* Sayfa açılınca tekrar konfeti */
+
+setTimeout(()=>{
+
+confetti({
+
+particleCount:180,
+
+spread:170,
+
+origin:{y:0.6}
+
+});
+
+},1200);
+
+</script>
+
+</div>
+
+</body>
+
+</html>
